@@ -1,7 +1,6 @@
 // What the app calls. Every function takes and returns JSON text, so nothing depends on how
 // Swift and JavaScript convert objects.
-import { validate as validateDocument } from 'open-workout';
-import { sessionTargets, whatProgressed } from './progressions.js';
+import { sessionTargets, validate as validateDocument, whatProgressed } from 'open-workout';
 
 const wrap = (run) => (text) => {
   try {

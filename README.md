@@ -14,7 +14,7 @@ To try it, import [an example plan](OpenWorkoutKit/Tests/OpenWorkoutKitTests/Fix
 
 | Folder | What it holds |
 |---|---|
-| `engine/` | The format's validator and the progression rules, bundled into one script |
+| `engine/` | Bundles the format repo's validator and progression rules into one script |
 | `OpenWorkoutKit/` | Everything the app decides: importing, plan order, the workout player's logic, logs. No screens |
 | `App/` | Screens, storage and notifications |
 | `UITests/` | Tests that import a plan, train, close the app, resume and check week 2, then run timed workouts |

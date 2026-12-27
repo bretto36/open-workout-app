@@ -7,11 +7,11 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs --check && node --test test/progressions.test.js",
+    "test": "node build.mjs --check",
     "test:jsc": "node test/run-in-jsc.mjs"
   },
   "dependencies": {
-    "open-workout": "git+https://github.com/bretto36/open-workout.git#b235592"
+    "open-workout": "git+https://github.com/bretto36/open-workout.git#a3cdedea819062204dd5fa9b021d2a93e731eb2c"
   },
   "devDependencies": {
     "esbuild": "^0.25.0"

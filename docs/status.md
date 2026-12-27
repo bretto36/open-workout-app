@@ -17,7 +17,6 @@ Every push runs these checks on a Mac.
 
 Each of these can be changed.
 
-- **Progression rules live here for now**, in `engine/src/progressions.js`. The plan puts them in the format repo. The file depends on nothing in this app, so it can move there as it is.
 - **Units.** Weights are saved in the unit entered and converted only to show them or to apply a progression.
 - **Rounding.** Barbell targets round to 2.5 kg or 5 lb. If a plan adds less than that, they round to a smaller plate so the increase is not lost.
 - **A missed target** leaves no weight target for next time, so the weight starts at what was last used.
