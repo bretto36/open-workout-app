@@ -109,6 +109,7 @@ import Testing
         #expect(reopened.sets[1].completedAt == Timestamp.string(at(840), offsetSeconds: reopened.offsetSeconds))
 
         reopened.tick(now: at(99_999))
+        #expect(reopened.lastActivity == at(600 + 4 * 420 + 300), "the session ended when the last timer did")
         #expect(reopened.reachedEnd)
         #expect(reopened.sets.count == 6)
         #expect(reopened.timer == nil)

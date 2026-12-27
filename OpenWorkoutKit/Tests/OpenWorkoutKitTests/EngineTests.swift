@@ -35,8 +35,7 @@ import Testing
     @Test func aPlayedStrengthSessionProgressesNextWeek() throws {
         let json = try fixture("bundles-hybrid-base-4wk")
         let bundle = try bundleFixture()
-        let object = try #require(try JSONSerialization.jsonObject(with: json) as? [String: Any])
-        let context = String(decoding: try JSONSerialization.data(withJSONObject: ["workouts": object["workouts"]!, "plans": [object["plan"]!]]), as: UTF8.self)
+        let context = try ImportedDocument.validationContext(for: json)
 
         func play(week: Int, reps: Int, logs: [Data]) throws -> (SessionDraft, Data) {
             let targets = try engine.targets(bundle: json, logs: logs, startedOn: "2026-12-14", entry: "strength-base", week: week)
@@ -80,7 +79,7 @@ import Testing
             }
         }
         let log = try draft.log(endedAt: now, completed: true).encoded()
-        let context = #"{"workouts":[\#(String(decoding: json, as: UTF8.self))]}"#
+        let context = try ImportedDocument.validationContext(for: json)
         #expect(try engine.validate(String(decoding: log, as: UTF8.self), context: context) == .init(valid: true, errors: [], warnings: []))
     }
 

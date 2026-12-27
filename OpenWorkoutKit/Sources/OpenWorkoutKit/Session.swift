@@ -54,6 +54,8 @@ public struct SessionDraft: Codable, Hashable, Identifiable, Sendable {
     public private(set) var blockResults: [WorkoutLog.BlockResult] = []
     public private(set) var swaps: [String: String] = [:]
     public private(set) var timer: SessionTimer?
+    /// When something was last done, skipped or scored.
+    public private(set) var lastActivity: Date?
     /// Rounds counted so far in the current AMRAP or for-time block.
     public private(set) var roundsCounted = 0
 
@@ -192,6 +194,7 @@ extension SessionDraft {
         }
         timer = nil
         roundsCounted = 0
+        lastActivity = now
         startNextIfRolling(after: index, now: now)
     }
 
@@ -331,6 +334,7 @@ extension SessionDraft {
 
     private mutating func moveOn(from index: Int, as state: SessionItem.State, now: Date) {
         items[index].state = state
+        lastActivity = now
         timer = nil
         roundsCounted = 0
         guard current != nil else { return }

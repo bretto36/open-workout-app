@@ -30,3 +30,25 @@ jobs:
       - uses: actions/checkout@v5
       - run: swift test
         working-directory: OpenWorkoutKit
+
+  app:
+    name: App
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and run the UI test in a simulator
+        run: |
+          device=$(xcrun simctl list devices available --json | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
+          set -o pipefail
+          xcodebuild test -project OpenWorkout.xcodeproj -scheme OpenWorkout \
+            -destination "id=$device" -resultBundlePath Result.xcresult CODE_SIGNING_ALLOWED=NO \
+            | grep -E 'error:|warning:|Test Case|\*\* '
+      - name: Extract screenshots
+        if: always()
+        run: xcrun xcresulttool export attachments --path Result.xcresult --output-path Screenshots || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: Screenshots
+          if-no-files-found: ignore

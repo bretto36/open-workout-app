@@ -25,6 +25,14 @@ public enum ImportedDocument: Hashable, Sendable {
         }
     }
 
+    /// What a log is checked against: the workouts and plan in the file it came from.
+    public static func validationContext(for json: Data) throws -> String {
+        guard let object = try JSONSerialization.jsonObject(with: json) as? [String: Any] else { throw EngineError(message: "The saved plan could not be read.") }
+        var context: [String: Any] = ["workouts": object["workouts"] ?? [object]]
+        if let plan = object["plan"] { context["plans"] = [plan] }
+        return String(decoding: try JSONSerialization.data(withJSONObject: context), as: UTF8.self)
+    }
+
     /// Reads a document that was already checked when it was imported.
     public init(json: Data) throws {
         struct Header: Decodable { var format: String }

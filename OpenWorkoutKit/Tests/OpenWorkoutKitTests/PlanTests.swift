@@ -52,6 +52,16 @@ import Testing
         #expect(Timestamp.date("2026-12-21T06:30:00Z") != nil)
     }
 
+    @Test func typedNumbersFollowTheLocale() {
+        let german = Locale(identifier: "de_DE")
+        #expect(Numbers.parse("62,5", locale: german) == 62.5)
+        #expect(Numbers.text(62.5, locale: german) == "62,5")
+        let english = Locale(identifier: "en_AU")
+        #expect(Numbers.parse("62.", locale: english) == 62)
+        #expect(Numbers.text(1000, locale: english) == "1000")
+        for text in ["", ".", "-5", "abc", "nan", "inf"] { #expect(Numbers.parse(text, locale: english) == nil) }
+    }
+
     @Test func wording() throws {
         let squat = try #require(try workoutFixture("strength-a").step("squat-work"))
         #expect(Describe.target(squat) == "6–8 reps, 2 left in reserve")

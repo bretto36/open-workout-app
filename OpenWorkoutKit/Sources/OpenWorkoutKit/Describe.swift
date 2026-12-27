@@ -141,6 +141,20 @@ public enum Describe {
     }
 }
 
+/// Numbers the person types, in their own locale.
+public enum Numbers {
+    public static func parse(_ text: String, locale: Locale = .current) -> Double? {
+        let separator = locale.decimalSeparator ?? "."
+        let plain = text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: separator, with: ".")
+        guard !plain.isEmpty, let digits = plain.applyingTransform(.toLatin, reverse: false), let number = Double(digits), number.isFinite, number >= 0 else { return nil }
+        return number
+    }
+
+    public static func text(_ value: Double, locale: Locale = .current) -> String {
+        value.formatted(.number.precision(.fractionLength(0...2)).grouping(.never).locale(locale))
+    }
+}
+
 extension String {
     var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
 }
