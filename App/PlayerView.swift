@@ -279,7 +279,7 @@ private struct TimedBlockView: View {
 
     var body: some View {
         if let score {
-            BlockScoreView(draft: draft, block: block, score: score)
+            BlockScoreView(draft: draft, block: block, score: score) { self.score = nil }
         } else if let timer = draft.timer, timer.kind == .block {
             TimelineView(.periodic(from: timer.startedAt, by: 1)) { context in running(timer, now: context.date) }
         } else {
@@ -361,11 +361,13 @@ private struct BlockScoreView: View {
     let draft: SessionDraft
     let block: Block
     let score: TimedBlockView.Score
+    let onBack: () -> Void
 
-    init(draft: SessionDraft, block: Block, score: TimedBlockView.Score) {
+    init(draft: SessionDraft, block: Block, score: TimedBlockView.Score, onBack: @escaping () -> Void) {
         self.draft = draft
         self.block = block
         self.score = score
+        self.onBack = onBack
         let finished = block.structure.type == .forTime && !score.reachedLimit
         _rounds = State(initialValue: finished ? block.structure.count ?? 1 : draft.roundsCounted)
         _intervals = State(initialValue: score.intervals)
@@ -389,6 +391,8 @@ private struct BlockScoreView: View {
                     Text("Extra reps are from the last round if you did not finish it.")
                 }
             }
+            // The clock kept running, so stopping by accident costs nothing.
+            if !score.reachedLimit { Section { Button("Back to the clock", action: onBack) } }
         }
         .safeAreaInset(edge: .bottom) { PrimaryButton("Save", action: save).padding() }
     }
