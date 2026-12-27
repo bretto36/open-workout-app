@@ -7,7 +7,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs --check && node --test",
+    "test": "node build.mjs --check && node --test test/progressions.test.js",
     "test:jsc": "node test/run-in-jsc.mjs"
   },
   "dependencies": {

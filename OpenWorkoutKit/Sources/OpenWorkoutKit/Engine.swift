@@ -29,6 +29,7 @@ public protocol RulesEngine {
 
 public struct EngineError: LocalizedError {
     public var message: String
+    public init(message: String) { self.message = message }
     public var errorDescription: String? { message }
 }
 

@@ -55,6 +55,11 @@ public struct ImportRejection: Error, Hashable, Sendable {
     public var message: String
     /// Text to paste back into the chat that wrote the file. Nil when there is nothing for it to fix.
     public var detailsForAI: String?
+
+    public init(message: String, detailsForAI: String? = nil) {
+        self.message = message
+        self.detailsForAI = detailsForAI
+    }
 }
 
 public struct ImportChecker {
