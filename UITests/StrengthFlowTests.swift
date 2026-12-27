@@ -61,8 +61,9 @@ final class StrengthFlowTests: XCTestCase {
 
         // Finish
         XCTAssertTrue(app.buttons["Save workout"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["62.5 kg"].exists, "every set reached 8 reps, so the squat goes up")
         capture("4 Finish")
+        let texts = app.staticTexts.allElementsBoundByIndex.map(\.label)
+        XCTAssertTrue(texts.contains { $0.contains("62.5 kg") }, "every set reached 8 reps, so the squat goes up; saw \(texts)")
         app.buttons["Save workout"].tap()
 
         // The next session is up, and week 2 asks for more
