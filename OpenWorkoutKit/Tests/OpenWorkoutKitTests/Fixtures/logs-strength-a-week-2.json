@@ -1,0 +1,196 @@
+{
+  "format": "open-workout-log",
+  "formatVersion": "0.1.0",
+  "id": "3f0c9a52-7d1e-4b86-9a53-c1f2e8d47b60",
+  "title": "Strength A",
+  "startedAt": "2026-12-21T06:30:00+10:00",
+  "endedAt": "2026-12-21T07:14:00+10:00",
+  "completed": true,
+  "workout": {
+    "id": "strength-a",
+    "version": 1
+  },
+  "plan": {
+    "id": "hybrid-base-4wk",
+    "version": 1,
+    "startedOn": "2026-12-14",
+    "scheduleEntry": "strength-base",
+    "week": 2
+  },
+  "targets": {
+    "squat-work": {
+      "intensity": [
+        {
+          "type": "load",
+          "value": 62.5,
+          "unit": "kg"
+        },
+        {
+          "type": "rir",
+          "value": 2
+        }
+      ]
+    }
+  },
+  "exercises": {
+    "goblet-squat": {
+      "name": "Goblet Squat",
+      "category": "strength"
+    },
+    "back-squat": {
+      "name": "Barbell Back Squat",
+      "category": "strength"
+    },
+    "dumbbell-floor-press": {
+      "name": "Dumbbell Floor Press",
+      "category": "strength"
+    },
+    "one-arm-dumbbell-row": {
+      "name": "One-Arm Dumbbell Row",
+      "category": "strength"
+    },
+    "plank": {
+      "name": "Plank",
+      "category": "strength"
+    }
+  },
+  "sets": [
+    {
+      "step": "squat-warmup",
+      "set": 1,
+      "exercise": "goblet-squat",
+      "warmup": true,
+      "reps": 10,
+      "load": {
+        "value": 16,
+        "unit": "kg"
+      }
+    },
+    {
+      "step": "squat-warmup",
+      "set": 2,
+      "exercise": "goblet-squat",
+      "warmup": true,
+      "reps": 10,
+      "load": {
+        "value": 16,
+        "unit": "kg"
+      }
+    },
+    {
+      "step": "squat-work",
+      "set": 1,
+      "exercise": "back-squat",
+      "reps": 8,
+      "load": {
+        "value": 62.5,
+        "unit": "kg"
+      },
+      "rir": 3
+    },
+    {
+      "step": "squat-work",
+      "set": 2,
+      "exercise": "back-squat",
+      "reps": 8,
+      "load": {
+        "value": 62.5,
+        "unit": "kg"
+      },
+      "rir": 2
+    },
+    {
+      "step": "squat-work",
+      "set": 3,
+      "exercise": "back-squat",
+      "reps": 8,
+      "load": {
+        "value": 62.5,
+        "unit": "kg"
+      },
+      "rir": 2
+    },
+    {
+      "step": "press",
+      "round": 1,
+      "exercise": "dumbbell-floor-press",
+      "reps": 12,
+      "load": {
+        "value": 20,
+        "unit": "kg",
+        "basis": "per-implement"
+      },
+      "rir": 2
+    },
+    {
+      "step": "row",
+      "round": 1,
+      "exercise": "one-arm-dumbbell-row",
+      "side": "each",
+      "reps": 12,
+      "load": {
+        "value": 22.5,
+        "unit": "kg",
+        "basis": "per-implement"
+      },
+      "rir": 2
+    },
+    {
+      "step": "press",
+      "round": 2,
+      "exercise": "dumbbell-floor-press",
+      "reps": 11,
+      "load": {
+        "value": 20,
+        "unit": "kg",
+        "basis": "per-implement"
+      },
+      "rir": 2
+    },
+    {
+      "step": "row",
+      "round": 2,
+      "exercise": "one-arm-dumbbell-row",
+      "side": "each",
+      "reps": 12,
+      "load": {
+        "value": 22.5,
+        "unit": "kg",
+        "basis": "per-implement"
+      },
+      "rir": 2
+    },
+    {
+      "step": "press",
+      "round": 3,
+      "exercise": "dumbbell-floor-press",
+      "reps": 9,
+      "load": {
+        "value": 20,
+        "unit": "kg",
+        "basis": "per-implement"
+      },
+      "rir": 2
+    },
+    {
+      "step": "row",
+      "round": 3,
+      "exercise": "one-arm-dumbbell-row",
+      "side": "each",
+      "reps": 10,
+      "load": {
+        "value": 22.5,
+        "unit": "kg",
+        "basis": "per-implement"
+      },
+      "rir": 2
+    },
+    {
+      "exercise": "plank",
+      "durationSeconds": 45,
+      "notes": "Extra, not in the workout."
+    }
+  ],
+  "rpe": 7,
+  "notes": "Bench was taken, so floor press instead."
+}

@@ -1,0 +1,115 @@
+{
+  "format": "open-workout",
+  "formatVersion": "0.1.0",
+  "id": "intervals-a",
+  "version": 1,
+  "title": "4 x 4 min Intervals",
+  "tags": [
+    "running",
+    "intervals"
+  ],
+  "level": "intermediate",
+  "estimatedMinutes": 43,
+  "exercises": {
+    "run": {
+      "name": "Run",
+      "category": "cardio",
+      "equipment": []
+    }
+  },
+  "blocks": [
+    {
+      "role": "warmup",
+      "structure": {
+        "type": "rounds",
+        "count": 1
+      },
+      "steps": [
+        {
+          "id": "easy-run",
+          "type": "work",
+          "exercise": "run",
+          "volume": {
+            "type": "duration",
+            "value": 600
+          },
+          "intensity": [
+            {
+              "type": "rpe",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "main",
+      "structure": {
+        "type": "rounds",
+        "count": 4
+      },
+      "steps": [
+        {
+          "id": "hard-run",
+          "type": "work",
+          "exercise": "run",
+          "volume": {
+            "type": "duration",
+            "value": 240
+          },
+          "intensity": [
+            {
+              "type": "heart-rate-percent-max",
+              "min": 85,
+              "max": 92
+            },
+            {
+              "type": "rpe",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": "recovery",
+          "type": "rest",
+          "mode": "active",
+          "volume": {
+            "type": "duration",
+            "value": 180
+          },
+          "exercise": "run",
+          "intensity": [
+            {
+              "type": "rpe",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "cooldown",
+      "structure": {
+        "type": "rounds",
+        "count": 1
+      },
+      "steps": [
+        {
+          "id": "cooldown-run",
+          "type": "work",
+          "exercise": "run",
+          "volume": {
+            "type": "duration",
+            "value": 300
+          },
+          "intensity": [
+            {
+              "type": "rpe",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

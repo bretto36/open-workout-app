@@ -1,0 +1,137 @@
+{
+  "format": "open-workout",
+  "formatVersion": "0.1.0",
+  "id": "bike-climb",
+  "version": 1,
+  "title": "Low-Cadence Bike Climbs",
+  "tags": [
+    "cycling",
+    "strength-endurance"
+  ],
+  "level": "advanced",
+  "estimatedMinutes": 65,
+  "exercises": {
+    "indoor-cycle": {
+      "name": "Indoor Cycle",
+      "category": "cardio",
+      "equipment": [
+        "stationary-bike"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "role": "warmup",
+      "structure": {
+        "type": "rounds",
+        "count": 1
+      },
+      "steps": [
+        {
+          "id": "spin-up",
+          "type": "work",
+          "exercise": "indoor-cycle",
+          "volume": {
+            "type": "duration",
+            "value": 900
+          },
+          "intensity": [
+            {
+              "type": "percent-ftp",
+              "min": 50,
+              "max": 60
+            },
+            {
+              "type": "rpe",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "main",
+      "structure": {
+        "type": "rounds",
+        "count": 3
+      },
+      "steps": [
+        {
+          "id": "climb",
+          "type": "work",
+          "exercise": "indoor-cycle",
+          "volume": {
+            "type": "duration",
+            "value": 600
+          },
+          "intensity": [
+            {
+              "type": "percent-ftp",
+              "min": 88,
+              "max": 93
+            },
+            {
+              "type": "rpe",
+              "value": 7
+            }
+          ],
+          "conditions": [
+            {
+              "type": "cadence",
+              "min": 55,
+              "max": 65
+            },
+            {
+              "type": "incline",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "id": "spin-easy",
+          "type": "rest",
+          "mode": "active",
+          "volume": {
+            "type": "duration",
+            "value": 300
+          },
+          "exercise": "indoor-cycle",
+          "intensity": [
+            {
+              "type": "percent-ftp",
+              "value": 45
+            },
+            {
+              "type": "rpe",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "cooldown",
+      "structure": {
+        "type": "rounds",
+        "count": 1
+      },
+      "steps": [
+        {
+          "id": "spin-down",
+          "type": "work",
+          "exercise": "indoor-cycle",
+          "volume": {
+            "type": "duration",
+            "value": 300
+          },
+          "intensity": [
+            {
+              "type": "rpe",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

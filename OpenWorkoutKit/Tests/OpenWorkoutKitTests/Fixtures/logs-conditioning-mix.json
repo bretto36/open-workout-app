@@ -1,0 +1,129 @@
+{
+  "format": "open-workout-log",
+  "formatVersion": "0.1.0",
+  "id": "b81d6e04-52af-4c37-8e19-60d3a7f5c2e8",
+  "title": "Conditioning Mix",
+  "startedAt": "2026-12-23T17:45:00+10:00",
+  "completed": false,
+  "workout": {
+    "id": "conditioning-mix",
+    "version": 1
+  },
+  "exercises": {
+    "kettlebell-swing": {
+      "name": "Kettlebell Swing",
+      "category": "strength"
+    }
+  },
+  "sets": [
+    {
+      "step": "swings",
+      "round": 1,
+      "exercise": "kettlebell-swing",
+      "reps": 12,
+      "load": {
+        "value": 16,
+        "unit": "kg"
+      }
+    },
+    {
+      "step": "swings",
+      "round": 2,
+      "exercise": "kettlebell-swing",
+      "reps": 12,
+      "load": {
+        "value": 16,
+        "unit": "kg"
+      }
+    },
+    {
+      "step": "swings",
+      "round": 3,
+      "exercise": "kettlebell-swing",
+      "reps": 12,
+      "load": {
+        "value": 16,
+        "unit": "kg"
+      }
+    },
+    {
+      "step": "swings",
+      "round": 4,
+      "exercise": "kettlebell-swing",
+      "reps": 12,
+      "load": {
+        "value": 16,
+        "unit": "kg"
+      }
+    },
+    {
+      "step": "swings",
+      "round": 5,
+      "exercise": "kettlebell-swing",
+      "reps": 12,
+      "load": {
+        "value": 16,
+        "unit": "kg"
+      }
+    },
+    {
+      "step": "swings",
+      "round": 6,
+      "exercise": "kettlebell-swing",
+      "reps": 12,
+      "load": {
+        "value": 16,
+        "unit": "kg"
+      }
+    },
+    {
+      "step": "swings",
+      "round": 7,
+      "exercise": "kettlebell-swing",
+      "reps": 12,
+      "load": {
+        "value": 16,
+        "unit": "kg"
+      }
+    },
+    {
+      "step": "swings",
+      "round": 8,
+      "exercise": "kettlebell-swing",
+      "reps": 12,
+      "load": {
+        "value": 16,
+        "unit": "kg"
+      }
+    },
+    {
+      "step": "swings",
+      "round": 9,
+      "exercise": "kettlebell-swing",
+      "reps": 12,
+      "load": {
+        "value": 16,
+        "unit": "kg"
+      }
+    },
+    {
+      "step": "swings",
+      "round": 10,
+      "exercise": "kettlebell-swing",
+      "reps": 12,
+      "load": {
+        "value": 16,
+        "unit": "kg"
+      }
+    }
+  ],
+  "blockResults": [
+    {
+      "block": 3,
+      "rounds": 4,
+      "extraReps": 6,
+      "notes": "Stopped with two minutes left."
+    }
+  ],
+  "rpe": 9
+}

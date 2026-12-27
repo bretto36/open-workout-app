@@ -1,0 +1,470 @@
+{
+  "format": "open-training-bundle",
+  "formatVersion": "0.1.0",
+  "plan": {
+    "format": "open-training-plan",
+    "formatVersion": "0.1.0",
+    "id": "hybrid-base-4wk",
+    "version": 1,
+    "title": "4-Week Hybrid Base",
+    "description": "Three sessions a week building strength and aerobic fitness, with a lighter final week.",
+    "goals": [
+      "strength",
+      "aerobic-fitness"
+    ],
+    "level": "intermediate",
+    "assumptions": [
+      "No current injuries",
+      "Access to a full gym",
+      "Can already run for 30 minutes"
+    ],
+    "durationWeeks": 4,
+    "workouts": {
+      "strength": {
+        "id": "strength-a",
+        "version": 1
+      },
+      "intervals": {
+        "id": "intervals-a",
+        "version": 1
+      },
+      "long-run": {
+        "id": "long-run",
+        "version": 1
+      }
+    },
+    "schedule": [
+      {
+        "id": "strength-base",
+        "weeks": [
+          1,
+          2,
+          3
+        ],
+        "day": 1,
+        "workout": "strength"
+      },
+      {
+        "id": "intervals-base",
+        "weeks": [
+          1,
+          2,
+          3
+        ],
+        "day": 3,
+        "workout": "intervals"
+      },
+      {
+        "id": "long-run-base",
+        "weeks": [
+          1,
+          2,
+          3
+        ],
+        "day": 6,
+        "workout": "long-run"
+      },
+      {
+        "id": "strength-deload",
+        "weeks": [
+          4
+        ],
+        "day": 1,
+        "workout": "strength",
+        "notes": "Deload week",
+        "adjustments": [
+          {
+            "step": "squat-work",
+            "set": {
+              "sets": 2,
+              "intensity": [
+                {
+                  "type": "rir",
+                  "value": 4
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "long-run-deload",
+        "weeks": [
+          4
+        ],
+        "day": 6,
+        "workout": "long-run",
+        "notes": "Deload week",
+        "adjustments": [
+          {
+            "step": "long-run",
+            "set": {
+              "volume": {
+                "type": "distance",
+                "value": 5000
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "progressions": [
+      {
+        "workout": "strength",
+        "step": "squat-work",
+        "when": "all-sets-at-max-volume",
+        "change": {
+          "type": "load",
+          "add": 2.5,
+          "unit": "kg"
+        }
+      },
+      {
+        "workout": "long-run",
+        "step": "long-run",
+        "when": "week-completed",
+        "change": {
+          "type": "volume",
+          "add": 500
+        }
+      }
+    ]
+  },
+  "workouts": [
+    {
+      "format": "open-workout",
+      "formatVersion": "0.1.0",
+      "id": "strength-a",
+      "version": 1,
+      "title": "Strength A",
+      "description": "Full-body strength with a squat focus and an accessory superset.",
+      "tags": [
+        "strength",
+        "full-body"
+      ],
+      "level": "beginner",
+      "estimatedMinutes": 40,
+      "exercises": {
+        "back-squat": {
+          "name": "Barbell Back Squat",
+          "category": "strength",
+          "equipment": [
+            "barbell",
+            "rack"
+          ],
+          "muscles": [
+            "quadriceps",
+            "glutes"
+          ],
+          "alternatives": [
+            "goblet-squat"
+          ]
+        },
+        "goblet-squat": {
+          "name": "Goblet Squat",
+          "category": "strength",
+          "equipment": [
+            "dumbbell"
+          ],
+          "muscles": [
+            "quadriceps",
+            "glutes"
+          ]
+        },
+        "dumbbell-bench-press": {
+          "name": "Dumbbell Bench Press",
+          "category": "strength",
+          "equipment": [
+            "dumbbell",
+            "bench"
+          ],
+          "muscles": [
+            "chest",
+            "triceps"
+          ]
+        },
+        "one-arm-dumbbell-row": {
+          "name": "One-Arm Dumbbell Row",
+          "category": "strength",
+          "equipment": [
+            "dumbbell",
+            "bench"
+          ],
+          "muscles": [
+            "lats",
+            "upper-back"
+          ]
+        }
+      },
+      "blocks": [
+        {
+          "role": "warmup",
+          "structure": {
+            "type": "rounds",
+            "count": 1
+          },
+          "steps": [
+            {
+              "id": "squat-warmup",
+              "type": "work",
+              "exercise": "goblet-squat",
+              "volume": {
+                "type": "reps",
+                "value": 10
+              },
+              "sets": 2,
+              "intensity": [
+                {
+                  "type": "rpe",
+                  "value": 4
+                }
+              ],
+              "restSeconds": 60
+            }
+          ]
+        },
+        {
+          "role": "main",
+          "structure": {
+            "type": "rounds",
+            "count": 1
+          },
+          "steps": [
+            {
+              "id": "squat-work",
+              "type": "work",
+              "exercise": "back-squat",
+              "volume": {
+                "type": "reps",
+                "min": 6,
+                "max": 8
+              },
+              "sets": 3,
+              "intensity": [
+                {
+                  "type": "rir",
+                  "value": 2
+                },
+                {
+                  "type": "rpe",
+                  "value": 8
+                }
+              ],
+              "restSeconds": 150,
+              "notes": "Brace before each rep."
+            }
+          ]
+        },
+        {
+          "title": "Press and row superset",
+          "role": "accessory",
+          "structure": {
+            "type": "rounds",
+            "count": 3,
+            "restBetweenRoundsSeconds": 90
+          },
+          "steps": [
+            {
+              "id": "press",
+              "type": "work",
+              "exercise": "dumbbell-bench-press",
+              "volume": {
+                "type": "reps",
+                "min": 8,
+                "max": 12
+              },
+              "intensity": [
+                {
+                  "type": "rir",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "id": "row",
+              "type": "work",
+              "exercise": "one-arm-dumbbell-row",
+              "volume": {
+                "type": "reps",
+                "min": 8,
+                "max": 12,
+                "perSide": true
+              },
+              "intensity": [
+                {
+                  "type": "rir",
+                  "value": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "open-workout",
+      "formatVersion": "0.1.0",
+      "id": "intervals-a",
+      "version": 1,
+      "title": "4 x 4 min Intervals",
+      "tags": [
+        "running",
+        "intervals"
+      ],
+      "level": "intermediate",
+      "estimatedMinutes": 43,
+      "exercises": {
+        "run": {
+          "name": "Run",
+          "category": "cardio",
+          "equipment": []
+        }
+      },
+      "blocks": [
+        {
+          "role": "warmup",
+          "structure": {
+            "type": "rounds",
+            "count": 1
+          },
+          "steps": [
+            {
+              "id": "easy-run",
+              "type": "work",
+              "exercise": "run",
+              "volume": {
+                "type": "duration",
+                "value": 600
+              },
+              "intensity": [
+                {
+                  "type": "rpe",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "main",
+          "structure": {
+            "type": "rounds",
+            "count": 4
+          },
+          "steps": [
+            {
+              "id": "hard-run",
+              "type": "work",
+              "exercise": "run",
+              "volume": {
+                "type": "duration",
+                "value": 240
+              },
+              "intensity": [
+                {
+                  "type": "heart-rate-percent-max",
+                  "min": 85,
+                  "max": 92
+                },
+                {
+                  "type": "rpe",
+                  "value": 8
+                }
+              ]
+            },
+            {
+              "id": "recovery",
+              "type": "rest",
+              "mode": "active",
+              "volume": {
+                "type": "duration",
+                "value": 180
+              },
+              "exercise": "run",
+              "intensity": [
+                {
+                  "type": "rpe",
+                  "value": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "cooldown",
+          "structure": {
+            "type": "rounds",
+            "count": 1
+          },
+          "steps": [
+            {
+              "id": "cooldown-run",
+              "type": "work",
+              "exercise": "run",
+              "volume": {
+                "type": "duration",
+                "value": 300
+              },
+              "intensity": [
+                {
+                  "type": "rpe",
+                  "value": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "open-workout",
+      "formatVersion": "0.1.0",
+      "id": "long-run",
+      "version": 1,
+      "title": "Easy Long Run",
+      "tags": [
+        "running",
+        "endurance"
+      ],
+      "level": "beginner",
+      "exercises": {
+        "run": {
+          "name": "Run",
+          "category": "cardio",
+          "equipment": []
+        }
+      },
+      "blocks": [
+        {
+          "role": "main",
+          "structure": {
+            "type": "rounds",
+            "count": 1
+          },
+          "steps": [
+            {
+              "id": "long-run",
+              "type": "work",
+              "exercise": "run",
+              "volume": {
+                "type": "distance",
+                "value": 6000
+              },
+              "intensity": [
+                {
+                  "type": "heart-rate-percent-max",
+                  "min": 65,
+                  "max": 75
+                },
+                {
+                  "type": "rpe",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

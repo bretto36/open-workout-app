@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    name: Rules engine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: engine
+      - run: npm test
+        working-directory: engine
+      - name: Check the test fixtures are up to date
+        run: node engine/test/parity-cases.mjs && git diff --exit-code
+
+  kit:
+    name: App logic
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - run: swift test
+        working-directory: OpenWorkoutKit

@@ -1,0 +1,50 @@
+{
+  "format": "open-workout",
+  "formatVersion": "0.1.0",
+  "id": "long-run",
+  "version": 1,
+  "title": "Easy Long Run",
+  "tags": [
+    "running",
+    "endurance"
+  ],
+  "level": "beginner",
+  "exercises": {
+    "run": {
+      "name": "Run",
+      "category": "cardio",
+      "equipment": []
+    }
+  },
+  "blocks": [
+    {
+      "role": "main",
+      "structure": {
+        "type": "rounds",
+        "count": 1
+      },
+      "steps": [
+        {
+          "id": "long-run",
+          "type": "work",
+          "exercise": "run",
+          "volume": {
+            "type": "distance",
+            "value": 6000
+          },
+          "intensity": [
+            {
+              "type": "heart-rate-percent-max",
+              "min": 65,
+              "max": 75
+            },
+            {
+              "type": "rpe",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

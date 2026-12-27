@@ -1,0 +1,129 @@
+{
+  "format": "open-training-plan",
+  "formatVersion": "0.1.0",
+  "id": "hybrid-base-4wk",
+  "version": 1,
+  "title": "4-Week Hybrid Base",
+  "description": "Three sessions a week building strength and aerobic fitness, with a lighter final week.",
+  "goals": [
+    "strength",
+    "aerobic-fitness"
+  ],
+  "level": "intermediate",
+  "assumptions": [
+    "No current injuries",
+    "Access to a full gym",
+    "Can already run for 30 minutes"
+  ],
+  "durationWeeks": 4,
+  "workouts": {
+    "strength": {
+      "id": "strength-a",
+      "version": 1
+    },
+    "intervals": {
+      "id": "intervals-a",
+      "version": 1
+    },
+    "long-run": {
+      "id": "long-run",
+      "version": 1
+    }
+  },
+  "schedule": [
+    {
+      "id": "strength-base",
+      "weeks": [
+        1,
+        2,
+        3
+      ],
+      "day": 1,
+      "workout": "strength"
+    },
+    {
+      "id": "intervals-base",
+      "weeks": [
+        1,
+        2,
+        3
+      ],
+      "day": 3,
+      "workout": "intervals"
+    },
+    {
+      "id": "long-run-base",
+      "weeks": [
+        1,
+        2,
+        3
+      ],
+      "day": 6,
+      "workout": "long-run"
+    },
+    {
+      "id": "strength-deload",
+      "weeks": [
+        4
+      ],
+      "day": 1,
+      "workout": "strength",
+      "notes": "Deload week",
+      "adjustments": [
+        {
+          "step": "squat-work",
+          "set": {
+            "sets": 2,
+            "intensity": [
+              {
+                "type": "rir",
+                "value": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "long-run-deload",
+      "weeks": [
+        4
+      ],
+      "day": 6,
+      "workout": "long-run",
+      "notes": "Deload week",
+      "adjustments": [
+        {
+          "step": "long-run",
+          "set": {
+            "volume": {
+              "type": "distance",
+              "value": 5000
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "progressions": [
+    {
+      "workout": "strength",
+      "step": "squat-work",
+      "when": "all-sets-at-max-volume",
+      "change": {
+        "type": "load",
+        "add": 2.5,
+        "unit": "kg"
+      }
+    },
+    {
+      "workout": "long-run",
+      "step": "long-run",
+      "when": "week-completed",
+      "change": {
+        "type": "volume",
+        "add": 500
+      }
+    }
+  ]
+}

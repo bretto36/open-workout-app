@@ -1,0 +1,138 @@
+{
+  "format": "open-workout",
+  "formatVersion": "0.1.0",
+  "id": "conditioning-mix",
+  "version": 1,
+  "title": "EMOM and AMRAP Conditioning",
+  "tags": [
+    "conditioning"
+  ],
+  "level": "intermediate",
+  "estimatedMinutes": 23,
+  "exercises": {
+    "kettlebell-swing": {
+      "name": "Kettlebell Swing",
+      "category": "strength",
+      "equipment": [
+        "kettlebell"
+      ]
+    },
+    "push-up": {
+      "name": "Push-Up",
+      "category": "strength",
+      "equipment": []
+    },
+    "indoor-row": {
+      "name": "Indoor Row",
+      "category": "cardio",
+      "equipment": [
+        "rowing-machine"
+      ]
+    },
+    "burpee": {
+      "name": "Burpee",
+      "category": "plyometric",
+      "equipment": []
+    }
+  },
+  "blocks": [
+    {
+      "title": "10 minute EMOM",
+      "role": "main",
+      "structure": {
+        "type": "emom",
+        "intervalSeconds": 60,
+        "count": 10
+      },
+      "steps": [
+        {
+          "id": "swings",
+          "type": "work",
+          "exercise": "kettlebell-swing",
+          "volume": {
+            "type": "reps",
+            "value": 12
+          },
+          "intensity": [
+            {
+              "type": "load",
+              "value": 16,
+              "unit": "kg"
+            },
+            {
+              "type": "rpe",
+              "value": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Reset",
+      "role": "main",
+      "structure": {
+        "type": "rounds",
+        "count": 1
+      },
+      "steps": [
+        {
+          "id": "reset",
+          "type": "rest",
+          "mode": "passive",
+          "volume": {
+            "type": "duration",
+            "value": 180
+          }
+        }
+      ]
+    },
+    {
+      "title": "10 minute AMRAP",
+      "role": "main",
+      "structure": {
+        "type": "amrap",
+        "durationSeconds": 600
+      },
+      "steps": [
+        {
+          "id": "row-calories",
+          "type": "work",
+          "exercise": "indoor-row",
+          "volume": {
+            "type": "calories",
+            "value": 10
+          },
+          "intensity": [
+            {
+              "type": "rpe",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "id": "push-ups",
+          "type": "work",
+          "exercise": "push-up",
+          "volume": {
+            "type": "reps",
+            "value": 10
+          },
+          "intensity": [
+            {
+              "type": "bodyweight"
+            }
+          ]
+        },
+        {
+          "id": "burpees",
+          "type": "work",
+          "exercise": "burpee",
+          "volume": {
+            "type": "reps",
+            "value": 5
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "format": "open-workout",
+  "formatVersion": "0.1.0",
+  "id": "strength-a",
+  "version": 1,
+  "title": "Strength A",
+  "description": "Full-body strength with a squat focus and an accessory superset.",
+  "tags": [
+    "strength",
+    "full-body"
+  ],
+  "level": "beginner",
+  "estimatedMinutes": 40,
+  "exercises": {
+    "back-squat": {
+      "name": "Barbell Back Squat",
+      "category": "strength",
+      "equipment": [
+        "barbell",
+        "rack"
+      ],
+      "muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "alternatives": [
+        "goblet-squat"
+      ]
+    },
+    "goblet-squat": {
+      "name": "Goblet Squat",
+      "category": "strength",
+      "equipment": [
+        "dumbbell"
+      ],
+      "muscles": [
+        "quadriceps",
+        "glutes"
+      ]
+    },
+    "dumbbell-bench-press": {
+      "name": "Dumbbell Bench Press",
+      "category": "strength",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "muscles": [
+        "chest",
+        "triceps"
+      ]
+    },
+    "one-arm-dumbbell-row": {
+      "name": "One-Arm Dumbbell Row",
+      "category": "strength",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "muscles": [
+        "lats",
+        "upper-back"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "role": "warmup",
+      "structure": {
+        "type": "rounds",
+        "count": 1
+      },
+      "steps": [
+        {
+          "id": "squat-warmup",
+          "type": "work",
+          "exercise": "goblet-squat",
+          "volume": {
+            "type": "reps",
+            "value": 10
+          },
+          "sets": 2,
+          "intensity": [
+            {
+              "type": "rpe",
+              "value": 4
+            }
+          ],
+          "restSeconds": 60
+        }
+      ]
+    },
+    {
+      "role": "main",
+      "structure": {
+        "type": "rounds",
+        "count": 1
+      },
+      "steps": [
+        {
+          "id": "squat-work",
+          "type": "work",
+          "exercise": "back-squat",
+          "volume": {
+            "type": "reps",
+            "min": 6,
+            "max": 8
+          },
+          "sets": 3,
+          "intensity": [
+            {
+              "type": "rir",
+              "value": 2
+            },
+            {
+              "type": "rpe",
+              "value": 8
+            }
+          ],
+          "restSeconds": 150,
+          "notes": "Brace before each rep."
+        }
+      ]
+    },
+    {
+      "title": "Press and row superset",
+      "role": "accessory",
+      "structure": {
+        "type": "rounds",
+        "count": 3,
+        "restBetweenRoundsSeconds": 90
+      },
+      "steps": [
+        {
+          "id": "press",
+          "type": "work",
+          "exercise": "dumbbell-bench-press",
+          "volume": {
+            "type": "reps",
+            "min": 8,
+            "max": 12
+          },
+          "intensity": [
+            {
+              "type": "rir",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "row",
+          "type": "work",
+          "exercise": "one-arm-dumbbell-row",
+          "volume": {
+            "type": "reps",
+            "min": 8,
+            "max": 12,
+            "perSide": true
+          },
+          "intensity": [
+            {
+              "type": "rir",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
