@@ -102,7 +102,7 @@ private struct NextSessionView: View {
             .padding()
         }
         .safeAreaInset(edge: .bottom) {
-            PrimaryButton("Start") { store.attempt { try store.start(session) } }.padding()
+            PrimaryButton("Start") { store.attempt { try store.start(session) } }.padding().background(.bar)
         }
     }
 

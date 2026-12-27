@@ -117,7 +117,7 @@ struct SessionPreview: View {
             if store.draft != nil {
                 Text("Finish the workout in progress before starting another.").font(.footnote).padding()
             } else if status != .done {
-                PrimaryButton("Start") { store.attempt { try store.start(session) } }.padding()
+                PrimaryButton("Start") { store.attempt { try store.start(session) } }.padding().background(.bar)
             }
         }
     }
@@ -182,7 +182,7 @@ private struct SavedPlanView: View {
         .navigationTitle(bundle.plan.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ShareFileButton { try Exporting.file(saved.json, named: bundle.plan.title) } }
-        .safeAreaInset(edge: .bottom) { PrimaryButton("Start plan") { starting = true }.padding() }
+        .safeAreaInset(edge: .bottom) { PrimaryButton("Start plan") { starting = true }.padding().background(.bar) }
         .sheet(isPresented: $starting) { StartPlanView(saved: saved) }
     }
 }
@@ -207,7 +207,7 @@ private struct SavedWorkoutView: View {
         .toolbar { ShareFileButton { try Exporting.file(saved.json, named: workout.title) } }
         .safeAreaInset(edge: .bottom) {
             if store.draft == nil {
-                PrimaryButton("Start") { store.attempt { try store.start(workout, from: saved) } }.padding()
+                PrimaryButton("Start") { store.attempt { try store.start(workout, from: saved) } }.padding().background(.bar)
             } else {
                 Text("Finish the workout in progress before starting another.").font(.footnote).padding()
             }

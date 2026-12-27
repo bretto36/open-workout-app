@@ -284,7 +284,7 @@ private struct TimedBlockView: View {
             TimelineView(.periodic(from: timer.startedAt, by: 1)) { context in running(timer, now: context.date) }
         } else {
             ScrollView { plan.padding() }
-                .safeAreaInset(edge: .bottom) { PrimaryButton("Start") { store.update { $0.startBlock(now: .now) } }.padding() }
+                .safeAreaInset(edge: .bottom) { PrimaryButton("Start") { store.update { $0.startBlock(now: .now) } }.padding().background(.bar) }
         }
     }
 
@@ -329,6 +329,7 @@ private struct TimedBlockView: View {
                 score = Score(seconds: elapsed, reachedLimit: isOver, intervals: min(structure.count ?? 1, isOver ? .max : Int((elapsed / length).rounded(.up))))
             }
             .padding()
+            .background(.bar)
         }
         .sensoryFeedback(.impact(weight: .heavy), trigger: draft.emomInterval(at: now)?.number)
         .sensoryFeedback(.warning, trigger: isOver)
@@ -377,6 +378,8 @@ private struct BlockScoreView: View {
 
     var body: some View {
         Form {
+            // The clock kept running, so stopping by accident costs nothing.
+            if !score.reachedLimit { Section { Button("Back to the clock", action: onBack) } }
             if block.structure.type == .emom {
                 Section { Stepper("Intervals done: \(intervals)", value: $intervals, in: 0...(block.structure.count ?? 1)) }
                 ForEach(steps, id: \.id) { step in
@@ -391,10 +394,8 @@ private struct BlockScoreView: View {
                     Text("Extra reps are from the last round if you did not finish it.")
                 }
             }
-            // The clock kept running, so stopping by accident costs nothing.
-            if !score.reachedLimit { Section { Button("Back to the clock", action: onBack) } }
         }
-        .safeAreaInset(edge: .bottom) { PrimaryButton("Save", action: save).padding() }
+        .safeAreaInset(edge: .bottom) { PrimaryButton("Save", action: save).padding().background(.bar) }
     }
 
     private func fields(for step: Step) -> ResultFields { ResultFields(step: step, category: draft.exercise(for: step)?.category) }
@@ -513,6 +514,7 @@ private struct FinishView: View {
                         store.attempt { try store.finish(draft.log(endedAt: endedAt, completed: completed, rpe: effort, notes: notes)) }
                     }
                     .padding()
+                    .background(.bar)
                 }
             }
             .onChange(of: draft.sets, initial: true) { progressed = store.progressed(by: draft.log(endedAt: endedAt, completed: completed)) }

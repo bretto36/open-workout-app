@@ -70,10 +70,10 @@ final class TimedFlowTests: XCTestCase {
     }
 
     @MainActor
-    private func tap(_ app: XCUIApplication, _ button: String) {
+    private func tap(_ app: XCUIApplication, _ button: String, line: UInt = #line) {
         // The player slides over a screen with its own Start button, so wait for one that can be tapped.
         let element = app.buttons.matching(identifier: button).allElementsBoundByIndex.last { $0.isHittable } ?? app.buttons[button]
-        XCTAssertTrue(element.waitForExistence(timeout: 5), "expected \(button)")
+        XCTAssertTrue(element.waitForExistence(timeout: 5), "expected \(button); saw \(app.buttons.allElementsBoundByIndex.map(\.label))", line: line)
         element.tap()
     }
 }
