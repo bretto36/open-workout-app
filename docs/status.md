@@ -4,14 +4,14 @@ The goal: take a bundle written by an AI chat, import it, train for a full week,
 
 | Stage | State |
 |---|---|
-| 1. Prove the validator | Matches Node on every example and a set of broken files in WebKit's JavaScriptCore on Linux, with and without the JIT. **Not yet run in Apple's** |
-| 2. Import and view | Logic tested. Screens written, **not yet compiled** |
-| 3. Strength player | Logic tested. Screens written, **not yet compiled** |
-| 4. Progressions | Rules tested against the README. Screens written, **not yet compiled** |
-| 5. Cardio and conditioning | Logic tested for intervals, EMOM, AMRAP and for-time. Screens written, **not yet compiled** |
+| 1. Prove the validator | **Done.** Matches Node on every example and a set of broken files, in Apple's JavaScriptCore |
+| 2. Import and view | **Works in the simulator**, including after a restart |
+| 3. Strength player | **Works in the simulator**: `strength-a`, closing the app halfway and resuming |
+| 4. Progressions | **Works in the simulator**: finishing week 1 raises week 2's squat to 62.5 kg |
+| 5. Cardio and conditioning | EMOM, AMRAP and intervals work in the simulator. Timers on a locked phone still need checking on a real one |
 | 6. Polish and test | Not started. Needs a phone, large text, VoiceOver, an app icon and a real week of training |
 
-The first CI run on a Mac covers the compile, Apple's JavaScriptCore and the strength flow in a simulator.
+Every push runs these checks on a Mac.
 
 ## Choices made along the way
 

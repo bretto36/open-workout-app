@@ -17,7 +17,7 @@ To try it, import [an example plan](OpenWorkoutKit/Tests/OpenWorkoutKitTests/Fix
 | `engine/` | The format's validator and the progression rules, bundled into one script |
 | `OpenWorkoutKit/` | Everything the app decides: importing, plan order, the workout player's logic, logs. No screens |
 | `App/` | Screens, storage and notifications |
-| `UITests/` | One test that imports a plan, trains, closes the app, resumes and checks week 2 |
+| `UITests/` | Tests that import a plan, train, close the app, resume and check week 2, then run timed workouts |
 
 The app runs `engine.js` in JavaScriptCore, so a file gets the same answer here as in the format repo.
 

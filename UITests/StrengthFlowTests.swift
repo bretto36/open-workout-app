@@ -5,18 +5,7 @@ final class StrengthFlowTests: XCTestCase {
     @MainActor
     func testImportTrainResumeAndProgress() throws {
         continueAfterFailure = false
-        // The simulator can read files on the Mac that runs it.
-        let example = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appending(path: "OpenWorkoutKit/Tests/OpenWorkoutKitTests/Fixtures/bundles-hybrid-base-4wk.json")
-
-        let app = XCUIApplication()
-        addUIInterruptionMonitor(withDescription: "Notifications") { alert in
-            alert.buttons["Allow"].tap()
-            return true
-        }
-        app.launchArguments = ["--reset", "-weightUnit", "kg"]
-        app.launchEnvironment["IMPORT_TEXT"] = try String(contentsOf: example, encoding: .utf8)
-        app.launch()
+        let app = try launch(importing: "bundles-hybrid-base-4wk")
 
         // Import
         XCTAssertTrue(app.staticTexts["4-Week Hybrid Base"].waitForExistence(timeout: 20))
@@ -76,24 +65,5 @@ final class StrengthFlowTests: XCTestCase {
         row.tap()
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '62.5 kg'")).firstMatch.waitForExistence(timeout: 5))
         capture("6 Week 2")
-    }
-
-    @MainActor
-    private func done(_ app: XCUIApplication, _ exercise: String) {
-        XCTAssertTrue(app.staticTexts[exercise].waitForExistence(timeout: 5), "expected \(exercise)")
-        app.buttons["Done"].tap()
-    }
-
-    @MainActor
-    private func scroll(_ app: XCUIApplication, to element: XCUIElement) {
-        for _ in 1...6 where !(element.exists && element.isHittable) { app.swipeUp() }
-    }
-
-    @MainActor
-    private func capture(_ name: String) {
-        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        attachment.name = name
-        attachment.lifetime = .keepAlways
-        add(attachment)
     }
 }
